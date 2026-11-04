@@ -1,4 +1,4 @@
-# SX1276 and SX1262 reverse-engineering knowledgebase
+# HardIQ
 
 Chip-focused findings, register behavior, signal formats and unresolved questions.
 Research snapshot: **2026-11-04**. Results were obtained from one specimen per
@@ -19,8 +19,15 @@ chip; undocumented behavior is not guaranteed across all devices or revisions.
 - [SX1262 register index](sx1262/REGISTERS.md), [microcode findings](sx1262/MICROCODE.md)
   and [ROM recovery](sx1262/dump/README.md)
 
-This repository contains **Markdown documentation only**: no executable code,
-demos, firmware, setup guides, raw captures or device-specific integration details.
+This repository contains **documentation and supporting images only**: no executable
+code, demo software, firmware, setup guides, raw captures or device-specific integration details.
 RF sources are described generically as SDRs. Numerical acquisition rates describe
 measurements, not guaranteed chip capabilities. External source references and
 selected hashes preserve traceability without bundling experimental tooling.
+
+## SX1276 GQRX demo
+
+![GQRX spectrum and waterfall of I/Q recovered from the SX1276, centered at 868 MHz](.github/sx1276-gqrx.jpg)
+
+*SX1276 I/Q displayed in GQRX at 868 MHz, showing an SDR test tone near
+868.02 MHz. Acquisition uses finite bursts, not gapless reception.*

@@ -30,6 +30,31 @@ Digital quadrature produced from one real ADC is not equivalent to capturing two
 physical quadrature channels. RF-image rejection requires an independently injected
 RF-image control; positive/negative spectral separation after DSP is not enough.
 
+## Native TX-interface validation
+
+A native-input claim requires a demonstrated active RF path and controlled
+input-to-RF dependence. Record mode, register page, routing, input levels,
+startup/settling and RF-frequency/PA readbacks. A TX mode request or later PLL
+lock indication alone may not establish that the PA actually started.
+
+For the SX1276 divider-input claim, the discriminating controls are changing
+native input words with fixed `RegFrf` and PA configuration, returning to a
+previous word, standby disappearance, and restoration of normal register-defined
+RF by normal I/O mapping. Disabled CLKOUT helps reject reference-output harmonics.
+An acquisition window around programmed RF can miss a divider-selected carrier.
+
+Native **Cartesian I/Q** is a stronger claim: the interface itself must accept
+independent Cartesian components, with appropriate amplitude, phase, conjugation
+and simultaneous-tone controls. External I/Q-to-frequency/envelope conversion
+cannot be counted as evidence of an internal I/Q DAC. A scalar divider-control
+word or weak symmetric sidebands do not establish two Cartesian channels.
+
+Separate static code-to-frequency gain from dynamic sample rate. Nonuniform word
+durations change the effective mean; asynchronous multibit transitions and loop
+dynamics can distort RF. A nominal oscillator frequency does not prove the
+native input's accepting edge or setup/hold. Invalid or absent stimuli and
+unestablished PA startup limit negative results, even if later trials succeed.
+
 ## Timing and reconstruction
 
 Distinguish native converter clock, acquisition cadence and processed output rate.

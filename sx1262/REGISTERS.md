@@ -28,6 +28,7 @@ Related-chip names are leads unless independently controlled on the target chip.
 | Opcode `d9` | Apply/init uploaded patch after `0610=00`; demonstrated public and custom code execution. | Microcode |
 | Opcode `5d` | Aliases ordinary `1d` read in tested command-space controls; no extra instruction bits. | Dump status |
 | Opcode `07 00 00` | Documented ClearDeviceErrors; clears historical post-reset XOSC latch `0020`. | [Restoration](RESTORATION.md) |
+| `SetRfFrequency`, `SetTxParams`, `SetPaConfig` | **Documented controls:** RF frequency, TX power/ramping and PA configuration. They are not Cartesian I/Q sample inputs or evidence of an I/Q DAC pair. | [TX architecture](TX.md) |
 
 ## Address-space hazards
 

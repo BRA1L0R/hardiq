@@ -1,5 +1,18 @@
 # SX1262 evidence map
 
+## TX architecture review, 2026-11-05
+
+The [TX assessment](TX.md) is based on the SX1261/2 datasheet, not a new SX1262
+transmit experiment: §4.2 identifies the third-order sigma-delta fractional-N
+PLL, §4.3 describes the quadrature receive/ADC path, and §4.4 explicitly states
+that modem output directly modulates the PLL. PA power/ramp control is documented;
+a Cartesian TX DAC pair or native raw-I/Q input is not established.
+
+The measured five-pin TX divider interface belongs to **SX1276**. It does not
+validate an SX1262 pin assignment, selector, word encoding or update clock.
+Existing ADC and microcode results below are not evidence of such a TX interface.
+See [primary references](SOURCES.md) and [architectural possibilities](../TX_ARCHITECTURE.md).
+
 ## ADC and pin-level interpretation
 
 | Evidence group | What it establishes |

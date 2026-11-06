@@ -23,6 +23,9 @@ Every project file must be Markdown. Git's internal metadata is not project cont
 | What counts as proof | [METHODOLOGY.md](METHODOLOGY.md) |
 | Source scope and historical precedence | [PROVENANCE.md](PROVENANCE.md) |
 | Paired I/Q versus real ADC data | [SIGNAL_INTERPRETATION.md](SIGNAL_INTERPRETATION.md) |
+| TX DAC scope, PLL architecture and feasible control paths | [TX_ARCHITECTURE.md](TX_ARCHITECTURE.md) |
+| SX1276 native TX divider input and corrected startup | [TX.md](sx1276/TX.md) |
+| SX1262 documented TX architecture and unverified raw interface | [TX.md](sx1262/TX.md) |
 | SX1276 SPI side effects, calibration, banking and sweeps | [INVESTIGATION.md](sx1276/INVESTIGATION.md) |
 | SX1276 pin encoding and acquisition limitations | [CAPTURE.md](sx1276/CAPTURE.md) |
 | SX1276 additional DIO and CLKOUT controls | [DIO_REVISIT.md](sx1276/DIO_REVISIT.md) |
@@ -46,6 +49,11 @@ negative results. Do not generalize a measurement from one specimen to every chi
 SX1276 paired one-bit output is not established lossless native ADC capture.
 SX1262's two ADC bits encode **one real channel**, not physical I and Q.
 Related-chip documentation is not proof of a target chip's pin assignment or rate.
+
+SX1276's native TX divider words are not Cartesian I/Q. Early FSK FPGA-mode
+RF-absence results without established PA startup do not exclude that input.
+The absence of a documented TX I/Q DAC pair is not proof that no DAC circuitry
+exists anywhere, or that every hidden mode has been excluded.
 
 A singleton execution-equivalence set is not a directly read opcode. Never fill
 missing ROM bits with guesses, public patch bytes or padding. Reset does not prove

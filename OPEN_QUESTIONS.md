@@ -16,6 +16,29 @@
   Sleep/standby write differences do not isolate clock gating.
 - SPI reads crossing `0x7f` modify FIFO; they are not a second register bank.
 
+## SX1276 TX
+
+- **Established:** FSK `41=04`, valid DIO0–4 word, FSTX settling, then TX yields
+  RF controlled by the parallel word. The static HF result is approximately
+  `32 MHz × (16 + w)` for words 10–13 with fixed `RegFrf` and PA configuration.
+- **Superseded:** early FSK FPGA-mode “no RF” observations did not establish
+  PA startup and often searched near the programmed frequency rather than the
+  divider-selected frequency. They do not exclude the discovered native input.
+- Exact internal tap, full code range, upper-bit truth table, other bands,
+  accepting clock edge and setup/hold remain unresolved. The 32 MHz frequency
+  factor is not proof of a 32 Mword/s native interface.
+- Asynchronous/nonuniform word streams radiated but had substantial spectral
+  spreading. Clean synchronous streaming and useful arbitrary-modulation fidelity
+  are not established.
+- PLL-monitor activity at `41=08, 6f=8b` also appears in synthesizer-only and RX
+  states; it is not a recovered TX I/Q stream. The meanings of the additional
+  PLL test fields and tuning-associated `72` readback remain incomplete.
+- LoRa `36[1]` and `3c` affect transmitted modulation, but are not demonstrated
+  Cartesian sample inputs. Weak symmetric analog-mode sidebands are not I/Q proof.
+- No native Cartesian-I/Q TX input has been established. The documented TXDAC
+  belongs to PA regulation; sigma-delta PLL control is a different function from
+  a paired baseband waveform DAC. See [TX findings](sx1276/TX.md).
+
 ## SX1262 ADC / I/Q
 
 - The validated two-bit route provides one real ADC, not two physical channels.
@@ -27,6 +50,21 @@
 - Post-routing SPI readbacks can be invalid when MISO carries debug output.
 - No complete second physical ADC route or continuous acquisition was established.
   Microcode acquisition attempts did not establish usable paired I/Q.
+
+## SX1262 TX and cross-chip architectural limits
+
+- The SX1262 datasheet explicitly describes direct modulation of a fractional-N
+  PLL. No Cartesian TX DAC pair is documented; no native raw TX pin interface
+  was measured in this review.
+- RX routing and microcode execution do not establish such a TX interface.
+  SX1276 register values, DIO assignments and divider encoding cannot be copied
+  to SX1262 as established facts.
+- “No I/Q TX DAC pair is documented” must not become “no DAC exists anywhere” or
+  “all hidden circuits have been ruled out.” The full internal converter inventory
+  is not recovered.
+- Software polar conversion is a different synthesis approach, not evidence of
+  native Cartesian sample access. Its timing, envelope and phase limits require
+  separate validation. See [architectural possibilities](TX_ARCHITECTURE.md).
 
 ## SX1262 microcode
 

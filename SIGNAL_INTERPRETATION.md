@@ -1,4 +1,4 @@
-# Interpreting the chip outputs
+# Interpreting chip outputs and native TX inputs
 
 ## Low-bit-depth streams
 
@@ -53,3 +53,23 @@ complex spectrum after mixing does not recover the missing physical quadrature.
 `0x0587=0x04` exposes interleaved binary quadrature with BUSY defining ordering.
 Its amplitude-preserving multibit encoding remains unresolved. Do not combine
 its quadrature claim with the amplitude-linearity results from the real-ADC route.
+
+## TX is not the inverse of the observed RX bit encoding
+
+The same words “raw” and “sigma-delta” can describe different quantities.
+RX ADC bits encode receive amplitude information. A sigma-delta PLL's output
+selects integer feedback-divider counts. Neither the number of pins nor the
+presence of noise shaping establishes Cartesian I and Q.
+
+On SX1276, `41=04` is mode-dependent: paired one-bit I/Q was established in
+**LoRa RX**, whereas a parallel divider-control input was established in **FSK
+TX**. The working DIO0–4 word convention gives `f_RF ≈ 32 MHz × (16 + w)` for
+the tested static words 10–13. Those five input bits are not five ADC bits or
+two independent Cartesian TX channels. Dynamic time averaging and synchronous
+sample timing are separate questions from the static frequency law.
+
+An SDR can represent any captured RF waveform as complex samples. That does
+not establish how the transmitting chip generated it. Similarly, converting
+an input I/Q file into frequency and PA settings can yield two RF tones without
+demonstrating a native I/Q DAC. See [TX architecture](TX_ARCHITECTURE.md) and
+[the controlled native-port proof](sx1276/TX.md).

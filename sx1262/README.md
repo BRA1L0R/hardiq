@@ -11,6 +11,10 @@
   quadrature cannot resolve the measured RF-image ambiguity (~0.295 dB rejection).
 - **Binary alternative:** `0587=04` exposes interleaved binary quadrature, but its
   amplitude-preserving multibit interpretation remains unresolved.
+- **TX architecture (documented):** modem output directly modulates a
+  fractional-N PLL. No Cartesian I/Q TX DAC pair is documented, and no native
+  raw TX pin interface has been established on this chip. The SX1276 divider
+  port is not an SX1262 pin-map or timing result.
 - **Volatile microcode execution:** known and modified patches produced controlled
   version-marker changes; radio reset returned the stock version.
 - **Partial ROM access:** `0610=10` exposes 16 KiB containing 8,192 low-16-bit
@@ -36,6 +40,7 @@ This is an acquisition interruption, not evidence of a permanent chip fault.
 ## Documents
 
 - [ADC decoding, RF controls and image folding](ADC_AND_IQ.md)
+- [TX architecture and DAC scope](TX.md)
 - [Experiment coverage and negative results](EXPERIMENTS.md)
 - [Microcode access and verified instruction edits](MICROCODE.md)
 - [Register and memory-access index](REGISTERS.md)
